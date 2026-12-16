@@ -1,3 +1,9 @@
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](<your-render-url>)
+[![PR-AUC](https://img.shields.io/badge/PR--AUC-0.8931-blue?style=for-the-badge)]()
+[![ONNX p95](https://img.shields.io/badge/ONNX%20p95-0.78ms%20(4.28x)-orange?style=for-the-badge)]()
+
+> **Live Interactive Ops Console:** [https://numaq.onrender.com](https://numaq.onrender.com)  
+> *Note: Hosted on Render’s free tier — first load after idle may take ~30–45 seconds to cold-start. Once loaded, click **Launch Fraud Attack** or **Replay Duplicate Webhooks** to see live ONNX scoring, TreeSHAP reasons, and double-entry ledger writes.*
 # NumaQ
 
 **Event-driven Indian UPI settlement, reconciliation and quantitative risk engine.**
