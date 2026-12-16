@@ -1,0 +1,359 @@
+{
+  "generated_at": "2026-12-16T07:43:03.645482+00:00",
+  "seed": 42,
+  "python": "3.12.10",
+  "dataset": {
+    "rows": 100000,
+    "users": 3000,
+    "fraud_rows": 1400,
+    "fraud_rate": 0.014,
+    "personas": {
+      "Student": 1500,
+      "Salaried": 1050,
+      "MSME Merchant": 450
+    },
+    "fraud_archetypes": {
+      "card_testing": 500,
+      "ato": 500,
+      "structuring": 400
+    },
+    "start_ist": "2026-01-05T05:30:00+00:00",
+    "days": 14
+  },
+  "feature_columns": [
+    "amount",
+    "log_amount",
+    "amount_zscore",
+    "amount_ratio_user_mean",
+    "tx_count_15m",
+    "tx_sum_1h",
+    "seconds_since_last_tx",
+    "is_new_device",
+    "is_geo_jump",
+    "hour_sin",
+    "hour_cos",
+    "is_night_window",
+    "near_limit_flag"
+  ],
+  "feature_importance": {
+    "amount": 2214.0,
+    "hour_sin": 2183.0,
+    "hour_cos": 2084.0,
+    "seconds_since_last_tx": 1814.0,
+    "amount_zscore": 1369.0,
+    "amount_ratio_user_mean": 1343.0,
+    "tx_sum_1h": 598.0,
+    "tx_count_15m": 304.0,
+    "log_amount": 170.0,
+    "is_new_device": 158.0,
+    "is_geo_jump": 154.0,
+    "near_limit_flag": 136.0,
+    "is_night_window": 73.0
+  },
+  "split": {
+    "strategy": "chronological 70/15/15 after global timestamp sort",
+    "train_rows": 70000,
+    "calibration_rows": 15000,
+    "test_rows": 15000,
+    "train_fraud": 1027,
+    "calibration_fraud": 178,
+    "test_fraud": 195,
+    "train_end": "2026-01-14T20:58:52.065181+00:00",
+    "calibration_end": "2026-01-16T22:02:17.330337+00:00",
+    "test_end": "2026-01-18T23:59:57.774847+00:00"
+  },
+  "training": {
+    "algorithm": "LightGBM LGBMClassifier",
+    "n_estimators": 420,
+    "learning_rate": 0.045,
+    "num_leaves": 31,
+    "min_child_samples": 36,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9
+  },
+  "calibration": {
+    "method": "Platt scaling (LogisticRegression on logit raw probability)",
+    "coef": 0.8855175040933473,
+    "intercept": -0.09989301021448747
+  },
+  "policy": {
+    "hold_prob": 0.45,
+    "block_prob": 0.8,
+    "block_expected_loss_inr": 20000.0,
+    "fp_friction_inr": 45.0
+  },
+  "metrics": {
+    "pr_auc": 0.8931499523442257,
+    "roc_auc": 0.9974759047099473,
+    "brier_raw": 0.0034705661123772954,
+    "brier_calibrated": 0.0034533749879315538,
+    "policy_recall": 0.8,
+    "policy_precision": 0.8524590163934426,
+    "false_positive_rate": 0.00182370820668693,
+    "false_positive_count": 27,
+    "fp_friction_inr": 1215.0,
+    "fraud_prevented_inr": 5052485.43,
+    "fraud_prevented_expected_inr": 4421634.523493042,
+    "flagged_count": 183,
+    "fraud_count": 195,
+    "legit_count": 14805,
+    "held_count": 33,
+    "blocked_count": 150,
+    "settled_count": 14817,
+    "benford_kl": 0.0016565542139934941
+  },
+  "calibration_metrics": {
+    "pr_auc": 0.9015119989602852,
+    "roc_auc": 0.9978262649356635,
+    "brier_raw": 0.003119332875899177,
+    "brier_calibrated": 0.0031059101886040347,
+    "policy_recall": 0.7865168539325843,
+    "policy_precision": 0.8333333333333334,
+    "false_positive_rate": 0.0018890837943597355,
+    "false_positive_count": 28,
+    "fp_friction_inr": 1260.0,
+    "fraud_prevented_inr": 3914412.76,
+    "fraud_prevented_expected_inr": 3449960.5231228913,
+    "flagged_count": 168,
+    "fraud_count": 178,
+    "legit_count": 14822,
+    "held_count": 22,
+    "blocked_count": 146,
+    "settled_count": 14832,
+    "benford_kl": 0.0017824108584826477
+  },
+  "dataset_benford_kl": 0.0021427126212989387,
+  "benchmark": {
+    "n_inferences": 500,
+    "lightgbm_p50_ms": 0.9941,
+    "lightgbm_p95_ms": 3.3580099999999984,
+    "onnx_p50_ms": 0.14,
+    "onnx_p95_ms": 0.7845549999999992,
+    "speedup_p95": 4.280146070065198
+  },
+  "onnx": {
+    "path": "ml/artifacts/fraud_model.onnx",
+    "input_name": "float_input",
+    "output_index": 1,
+    "opset": 15,
+    "provider": "CPUExecutionProvider",
+    "parity_max_delta": 1.3554433801743482e-07
+  },
+  "artifacts": {
+    "onnx": "ml/artifacts/fraud_model.onnx",
+    "lightgbm": "ml/artifacts/lgbm_model.joblib",
+    "metadata": "ml/artifacts/model_meta.json"
+  },
+  "demo_profiles": [
+    {
+      "vpa": "ayesha.jain.0001@okhdfcbank",
+      "persona": "Student",
+      "home_city": "AHMEDABAD",
+      "home_device": "dev_0001_947493",
+      "typical_amount": 234.89
+    },
+    {
+      "vpa": "uma.kulkarni.0002@paytm",
+      "persona": "Student",
+      "home_city": "PUNE",
+      "home_device": "dev_0002_551057",
+      "typical_amount": 277.72
+    },
+    {
+      "vpa": "naman.pillai.0003@okhdfcbank",
+      "persona": "Student",
+      "home_city": "DELHI",
+      "home_device": "dev_0003_653730",
+      "typical_amount": 515.57
+    },
+    {
+      "vpa": "chetan.srinivasan.0009@ybl",
+      "persona": "Student",
+      "home_city": "LUCKNOW",
+      "home_device": "dev_0009_458376",
+      "typical_amount": 586.0
+    },
+    {
+      "vpa": "zara.bhat.0011@ybl",
+      "persona": "Student",
+      "home_city": "AHMEDABAD",
+      "home_device": "dev_0011_842455",
+      "typical_amount": 432.46
+    },
+    {
+      "vpa": "esha.agarwal.0012@ybl",
+      "persona": "Student",
+      "home_city": "BENGALURU",
+      "home_device": "dev_0012_750539",
+      "typical_amount": 883.11
+    },
+    {
+      "vpa": "siddharth.jain.0013@oksbi",
+      "persona": "Student",
+      "home_city": "HYDERABAD",
+      "home_device": "dev_0013_204359",
+      "typical_amount": 719.4
+    },
+    {
+      "vpa": "naman.sharma.0016@apl",
+      "persona": "Student",
+      "home_city": "JAIPUR",
+      "home_device": "dev_0016_313125",
+      "typical_amount": 295.25
+    },
+    {
+      "vpa": "ankit.singh.0000@ybl",
+      "persona": "Salaried",
+      "home_city": "DELHI",
+      "home_device": "dev_0000_257191",
+      "typical_amount": 2256.82
+    },
+    {
+      "vpa": "amit.iyer.0004@paytm",
+      "persona": "Salaried",
+      "home_city": "INDORE",
+      "home_device": "dev_0004_402219",
+      "typical_amount": 802.35
+    },
+    {
+      "vpa": "kabir.mehta.0006@ybl",
+      "persona": "Salaried",
+      "home_city": "PUNE",
+      "home_device": "dev_0006_696505",
+      "typical_amount": 771.37
+    },
+    {
+      "vpa": "om.mehta.0007@oksbi",
+      "persona": "Salaried",
+      "home_city": "INDORE",
+      "home_device": "dev_0007_771860",
+      "typical_amount": 1206.98
+    },
+    {
+      "vpa": "pari.chauhan.0008@oksbi",
+      "persona": "Salaried",
+      "home_city": "KOLKATA",
+      "home_device": "dev_0008_911850",
+      "typical_amount": 1241.69
+    },
+    {
+      "vpa": "advait.reddy.0010@ybl",
+      "persona": "Salaried",
+      "home_city": "LUCKNOW",
+      "home_device": "dev_0010_080974",
+      "typical_amount": 1402.45
+    },
+    {
+      "vpa": "yash.malhotra.0014@okhdfcbank",
+      "persona": "Salaried",
+      "home_city": "BENGALURU",
+      "home_device": "dev_0014_194081",
+      "typical_amount": 1307.18
+    },
+    {
+      "vpa": "utkarsh.nair.0015@oksbi",
+      "persona": "Salaried",
+      "home_city": "JAIPUR",
+      "home_device": "dev_0015_039523",
+      "typical_amount": 1714.2
+    },
+    {
+      "vpa": "lavanya.chauhan.0005@oksbi",
+      "persona": "MSME Merchant",
+      "home_city": "CHENNAI",
+      "home_device": "dev_0005_296868",
+      "typical_amount": 5061.88
+    },
+    {
+      "vpa": "sara.malhotra.0032@okhdfcbank",
+      "persona": "MSME Merchant",
+      "home_city": "MUMBAI",
+      "home_device": "dev_0032_343245",
+      "typical_amount": 6945.55
+    },
+    {
+      "vpa": "kabir.mishra.0036@apl",
+      "persona": "MSME Merchant",
+      "home_city": "INDORE",
+      "home_device": "dev_0036_196930",
+      "typical_amount": 3725.92
+    },
+    {
+      "vpa": "arjun.malhotra.0043@ybl",
+      "persona": "MSME Merchant",
+      "home_city": "AHMEDABAD",
+      "home_device": "dev_0043_720216",
+      "typical_amount": 3608.96
+    },
+    {
+      "vpa": "esha.das.0065@okhdfcbank",
+      "persona": "MSME Merchant",
+      "home_city": "AHMEDABAD",
+      "home_device": "dev_0065_751008",
+      "typical_amount": 3440.68
+    },
+    {
+      "vpa": "ravi.chauhan.0070@okaxis",
+      "persona": "MSME Merchant",
+      "home_city": "INDORE",
+      "home_device": "dev_0070_836506",
+      "typical_amount": 4824.52
+    },
+    {
+      "vpa": "dev.singh.0073@okaxis",
+      "persona": "MSME Merchant",
+      "home_city": "PUNE",
+      "home_device": "dev_0073_860886",
+      "typical_amount": 5587.53
+    },
+    {
+      "vpa": "chirag.verma.0083@ybl",
+      "persona": "MSME Merchant",
+      "home_city": "HYDERABAD",
+      "home_device": "dev_0083_398644",
+      "typical_amount": 3421.48
+    }
+  ],
+  "sample_vpas": [
+    "ankit.singh.0000@ybl",
+    "ayesha.jain.0001@okhdfcbank",
+    "uma.kulkarni.0002@paytm",
+    "naman.pillai.0003@okhdfcbank",
+    "amit.iyer.0004@paytm",
+    "lavanya.chauhan.0005@oksbi",
+    "kabir.mehta.0006@ybl",
+    "om.mehta.0007@oksbi",
+    "pari.chauhan.0008@oksbi",
+    "chetan.srinivasan.0009@ybl",
+    "advait.reddy.0010@ybl",
+    "zara.bhat.0011@ybl",
+    "esha.agarwal.0012@ybl",
+    "siddharth.jain.0013@oksbi",
+    "yash.malhotra.0014@okhdfcbank",
+    "utkarsh.nair.0015@oksbi",
+    "naman.sharma.0016@apl",
+    "akash.jain.0017@okaxis",
+    "shreya.jain.0018@ybl",
+    "uday.singh.0019@oksbi",
+    "advait.banerjee.0020@paytm",
+    "vaibhav.reddy.0021@ybl",
+    "saanvi.singh.0022@paytm",
+    "krish.saxena.0023@okhdfcbank",
+    "aarav.kapoor.0024@okhdfcbank",
+    "het.jain.0025@okhdfcbank",
+    "riya.khan.0026@apl",
+    "vaibhav.chauhan.0027@okhdfcbank",
+    "alisha.mehta.0028@paytm",
+    "imran.mishra.0029@oksbi",
+    "mihir.pillai.0030@ybl",
+    "ishaan.bose.0031@okhdfcbank",
+    "sara.malhotra.0032@okhdfcbank",
+    "akash.verma.0033@ybl",
+    "vani.agarwal.0034@ybl",
+    "akash.nair.0035@okicici",
+    "kabir.mishra.0036@apl",
+    "kabir.das.0037@okicici",
+    "esha.gupta.0038@paytm",
+    "naman.patel.0039@ybl"
+  ]
+}

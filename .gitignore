@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# NumaQ .gitignore
+# Prebuilt model + frontend artifacts are intentionally tracked so the
+# Render blueprint can deploy the exact verified ONNX bundle and dist/.
+# Do NOT ignore ml/artifacts/ or frontend/dist/.
+# ---------------------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime data (SQLite fallback and WAL files only)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local secrets
+.env
+.env.local
+
+# Frontend dependencies / transient caches
+frontend/node_modules/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
