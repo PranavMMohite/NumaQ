@@ -5,7 +5,7 @@
 > **Live Interactive Ops Console:** [https://numaq.onrender.com](https://numaq.onrender.com)  
 > *Note: Hosted on Render’s free tier — first load after idle may take ~30–45 seconds to cold-start. Once loaded, click **Launch Fraud Attack** or **Replay Duplicate Webhooks** to see live ONNX scoring, TreeSHAP reasons, and double-entry ledger writes.*
 
-![NumaQ Live Observability & Risk Policy Console](numaq-console.png)
+![NumaQ Live Observability & Risk Policy Console](image.png)
 *Live operations and chaos-testing console (Render + Neon Postgres + Upstash Redis + CloudAMQP RabbitMQ) showing calibrated ONNX expected-loss routing, Redis idempotency blocking, and balanced double-entry ledger reconciliation.*
 
 
